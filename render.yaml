@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: stemx-lead-manager
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server/index.cjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENCLAW_WEBHOOK_SECRET
+        value: stemx-openclaw-webhook-secret
+    healthCheckPath: /api/health
