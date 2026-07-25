@@ -1,0 +1,13 @@
+port: 8555
+data_dir: ~/.openclaw-whatsapp
+webhook_url: http://localhost:3001/api/webhook/openclaw
+webhook_secret: stemx-openclaw-webhook-secret
+webhook_filters:
+  dm_only: true
+  ignore_groups: []
+auto_reconnect: true
+reconnect_interval: 30s
+log_level: info
+
+agent:
+  enabled: false

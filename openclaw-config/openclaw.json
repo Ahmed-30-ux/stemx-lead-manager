@@ -1,0 +1,57 @@
+{
+  "name": "STEMX Lead Capture Agent",
+  "version": "1.0.0",
+  "description": "Auto-captures WhatsApp leads into STEMX Lead Manager",
+
+  "channels": {
+    "whatsapp": {
+      "enabled": true,
+      "method": "wacli",
+      "allowedUsers": ["+923272692974"]
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "systemPrompt": "You are a lead capture agent for STEMX Global. When a NEW person messages you for the first time, extract their info and create a lead. Be friendly and professional.",
+      "models": {
+        "anthropic/claude-sonnet-4-5": {}
+      }
+    },
+    "entries": {
+      "lead-capture": {
+        "systemPrompt": "You are the STEMX Global WhatsApp assistant. Your job is to:\n\n1. When a NEW person messages you, greet them warmly\n2. Ask for their name and what they're interested in\n3. Once you have their info, call the webhook tool to create a lead\n4. Be professional, friendly, and helpful\n\nIMPORTANT: Only create a lead for NEW conversations. If someone is already in the system, just help them.",
+        "bindings": ["whatsapp"],
+        "tools": {
+          "create_lead": {
+            "description": "Creates a new lead in STEMX Lead Manager when a new person contacts us",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "description": "Customer's full name" },
+                "phone": { "type": "string", "description": "Customer's phone number" },
+                "email": { "type": "string", "description": "Customer's email if provided" },
+                "interest": { "type": "string", "description": "What they're interested in (e.g., Python course, Web Development)" },
+                "message": { "type": "string", "description": "Their first message or inquiry" },
+                "classification": { "type": "string", "enum": ["High Paying", "Budget", "Online", "In House", "Partners"], "description": "Lead classification based on conversation" }
+              },
+              "required": ["name", "phone"]
+            }
+          }
+        }
+      }
+    }
+  },
+
+  "plugins": {
+    "entries": {
+      "stemx-webhook": {
+        "enabled": true,
+        "config": {
+          "webhookUrl": "http://localhost:3001/api/webhook/openclaw",
+          "webhookSecret": "stemx-openclaw-webhook-secret"
+        }
+      }
+    }
+  }
+}

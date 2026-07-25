@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stemx-primary: #1a3a5c;
+  --color-stemx-secondary: #2563eb;
+  --color-stemx-accent: #0ea5e9;
+  --color-stemx-light: #e0f2fe;
+  --color-stemx-dark: #0f172a;
+  --color-stemx-gray: #64748b;
+  --color-stemx-success: #10b981;
+  --color-stemx-warning: #f59e0b;
+  --color-stemx-danger: #ef4444;
+  --color-stemx-highpaying: #10b981;
+  --color-stemx-budget: #f59e0b;
+  --color-stemx-online: #8b5cf6;
+  --color-stemx-inhouse: #2563eb;
+  --color-stemx-partner: #ec4899;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+}
